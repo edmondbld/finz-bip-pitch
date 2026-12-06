@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FinZ · pitch groep 6</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400..800&family=DM+Sans:wght@400..700&display=swap" rel="stylesheet">
+<style>
+/* FinZ brand: pine ink, warm paper, highlighter lime */
+:root {
+  --ink: #10292A;
+  --ink-2: #1C3B3C;
+  --ink-line: #2E5050;
+  --paper: #F4F1E8;
+  --card: #FBFAF5;
+  --line: #D8D3C4;
+  --line-2: #C2BCAA;
+  --lime: #C9F24D;
+  --mute: #4A5F5C;
+  --mute-d: #B4C8C2;
+  --head: 'Bricolage Grotesque', Arial, sans-serif;
+  --text: 'DM Sans', Arial, sans-serif;
+}
+
+body { font-family: var(--text); }
+
+section {
+  box-sizing: border-box;
+  padding: 128px 128px 160px;
+  background: #F4F1E8;
+  color: #10292A;
+  font-family: var(--text);
+  font-size: 32px;
+  line-height: 1.35;
+  display: flex;
+  flex-direction: column;
+}
+section.dark { background: #10292A; color: #F4F1E8; }
+section.lime { background: #C9F24D; color: #10292A; }
+section.cover { padding: 128px; }
+
+/* type scale: 120 / 72 / 44 / 32 / 24 */
+.eyebrow { font-family: var(--text); font-size: 24px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: #4A5F5C; }
+.dark .eyebrow { color: #C9F24D; }
+.lime .eyebrow { color: #10292A; }
+.display { font-family: var(--head); font-size: 120px; font-weight: 800; line-height: 1.02; letter-spacing: -3px; }
+.title { font-family: var(--head); font-size: 72px; font-weight: 700; line-height: 1.05; letter-spacing: -1.5px; margin-top: 20px; max-width: 1560px; }
+.h3 { font-family: var(--head); font-size: 44px; font-weight: 700; line-height: 1.12; letter-spacing: -0.5px; }
+.body { font-size: 32px; line-height: 1.35; color: #4A5F5C; }
+.dark .body { color: #B4C8C2; }
+.lime .body { color: #10292A; }
+.small { font-size: 24px; line-height: 1.35; color: #4A5F5C; }
+.dark .small { color: #B4C8C2; }
+.strong { font-weight: 700; color: #10292A; }
+.dark .strong { color: #F4F1E8; }
+.mark { background: #C9F24D; color: #10292A; border-radius: 12px; padding: 0 20px; align-self: flex-start; }
+.spacer { flex: 1; }
+.gap48 { height: 48px; }
+
+/* arrival motion */
+.rise { animation: rise 700ms cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i, 0) * 110ms); }
+@keyframes rise { from { opacity: 0; transform: translateY(28px); } }
+
+/* logo lockup: fin + Z on a highlighter block */
+.logo { display: flex; align-items: center; gap: 6px; }
+.lf { font-family: var(--head); font-weight: 800; letter-spacing: -1px; line-height: 1.1; }
+.lz { font-family: var(--head); font-weight: 800; line-height: 1.1; background: #C9F24D; color: #10292A; }
+.l72 .lf, .l72 .lz { font-size: 72px; }
+.l72 .lz { padding: 0 18px; border-radius: 16px; }
+.l44 .lf, .l44 .lz { font-size: 44px; }
+.l44 .lz { padding: 0 12px; border-radius: 12px; }
+.l24 .lf, .l24 .lz { font-size: 24px; }
+.l24 .lz { padding: 0 7px; border-radius: 6px; }
+
+/* footer band: logo + double diamond phase */
+.foot { position: absolute; left: 128px; bottom: 64px; width: 1664px; display: flex; justify-content: space-between; align-items: center; }
+.phases { display: flex; gap: 32px; }
+.ph { font-size: 24px; color: #4A5F5C; }
+.ph.on { color: #10292A; font-weight: 700; }
+.dark .ph { color: #B4C8C2; }
+.dark .ph.on { color: #C9F24D; font-weight: 700; }
+.lime .ph { color: #4A5F5C; }
+.lime .ph.on { color: #10292A; font-weight: 700; }
+
+/* cover */
+.cover-foot { display: flex; justify-content: space-between; align-items: flex-end; }
+.cover-brand { display: flex; flex-direction: column; gap: 12px; }
+.names { font-size: 24px; line-height: 1.45; color: #B4C8C2; text-align: right; }
+
+/* 01 opdracht: brief + timeline */
+.brief { font-family: var(--head); font-size: 44px; font-weight: 600; line-height: 1.18; max-width: 1320px; }
+.tl { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+.tl-item { border-top: 4px solid #C2BCAA; padding-top: 24px; display: flex; flex-direction: column; gap: 10px; }
+.tl-item.now { border-top: 4px solid #10292A; }
+.tl-year { font-size: 24px; font-weight: 700; color: #4A5F5C; letter-spacing: 1px; }
+.tl-text { font-size: 32px; font-weight: 600; line-height: 1.25; color: #10292A; }
+.tl-now { font-size: 32px; font-weight: 700; line-height: 1.25; background: #C9F24D; color: #10292A; border-radius: 12px; padding: 8px 16px; align-self: flex-start; }
+
+/* 02 vraag: facts row on lime */
+.facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+.fact { border-top: 3px solid #10292A; padding-top: 20px; display: flex; flex-direction: column; gap: 6px; }
+.fact-k { font-size: 24px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #10292A; }
+.fact-v { font-size: 32px; line-height: 1.3; color: #10292A; }
+
+/* 03 desk: big numbers */
+.nums { display: grid; grid-template-columns: repeat(3, 1fr); gap: 56px; }
+.num { border-top: 4px solid #10292A; padding-top: 28px; display: flex; flex-direction: column; gap: 14px; }
+.num-big { font-family: var(--head); font-size: 120px; font-weight: 800; line-height: 1; letter-spacing: -3px; color: #10292A; }
+.num-lbl { font-size: 32px; font-weight: 700; line-height: 1.25; color: #10292A; }
+.num-txt { font-size: 32px; line-height: 1.35; color: #4A5F5C; }
+.insight { font-family: var(--head); font-size: 44px; font-weight: 700; line-height: 1.15; background: #C9F24D; color: #10292A; border-radius: 16px; padding: 16px 28px; align-self: flex-start; }
+.src { font-size: 24px; line-height: 1.35; color: #4A5F5C; }
+
+/* 04 veld: number + quotes */
+.split { display: flex; gap: 96px; }
+.split-l { width: 520px; display: flex; flex-direction: column; gap: 16px; }
+.split-r { flex: 1; display: flex; flex-direction: column; gap: 28px; }
+.lime-big { font-family: var(--head); font-size: 120px; font-weight: 800; line-height: 1; letter-spacing: -3px; color: #C9F24D; }
+.q { border-top: 2px solid #2E5050; padding-top: 22px; display: flex; flex-direction: column; gap: 8px; }
+.q-text { font-family: var(--head); font-size: 44px; font-weight: 600; line-height: 1.15; color: #F4F1E8; }
+.q-who { font-size: 24px; color: #B4C8C2; }
+.todo { border: 2px dashed #4A5F5C; border-radius: 12px; padding: 6px 14px; align-self: flex-start; }
+.dark .todo { border: 2px dashed #B4C8C2; }
+
+/* 05 ideeen: crazy 8s tiles */
+.tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.tile { background: #FBFAF5; border: 2px solid #D8D3C4; border-radius: 20px; padding: 22px 26px; display: flex; flex-direction: column; gap: 8px; }
+.tile.pick { background: #C9F24D; border: 2px solid #10292A; }
+.tile-n { font-size: 24px; font-weight: 700; color: #4A5F5C; }
+.tile.pick .tile-n { color: #10292A; }
+.tile-t { font-size: 32px; font-weight: 600; line-height: 1.2; color: #10292A; }
+.crit { display: flex; align-items: center; gap: 16px; }
+.chip { font-size: 24px; font-weight: 700; border: 2px solid #10292A; border-radius: 40px; padding: 8px 22px; color: #10292A; }
+.arrow-t { font-size: 32px; font-weight: 700; color: #10292A; }
+
+/* 06 prototype: phones */
+.phones { display: flex; justify-content: space-between; align-items: flex-start; }
+.pcol { width: 300px; display: flex; flex-direction: column; gap: 18px; }
+.phone { box-sizing: border-box; width: 300px; height: 500px; background: #F4F1E8; border: 6px solid #2E5050; border-radius: 44px; padding: 22px 22px 26px; display: flex; flex-direction: column; gap: 14px; color: #10292A; overflow: hidden; }
+.notch { width: 72px; height: 8px; background: #C2BCAA; border-radius: 4px; align-self: center; }
+.pt { font-size: 24px; font-weight: 700; line-height: 1.2; color: #10292A; }
+.ps { font-size: 24px; line-height: 1.25; color: #4A5F5C; }
+.pbtn { font-size: 24px; font-weight: 700; background: #10292A; color: #F4F1E8; border-radius: 14px; padding: 12px 0; text-align: center; }
+.pchip { font-size: 24px; font-weight: 600; border: 2px solid #10292A; border-radius: 30px; padding: 6px 18px; align-self: flex-start; color: #10292A; }
+.pchip.on { background: #C9F24D; }
+.pbar { height: 10px; background: #D8D3C4; border-radius: 5px; display: flex; }
+.pbar-in { width: 40%; height: 10px; background: #10292A; border-radius: 5px; }
+.popt { font-size: 24px; line-height: 1.2; border: 2px solid #D8D3C4; border-radius: 14px; padding: 10px 14px; color: #10292A; }
+.popt.on { border: 2px solid #10292A; background: #C9F24D; font-weight: 700; }
+.pvid { height: 170px; background: #10292A; border-radius: 18px; display: flex; align-items: center; justify-content: center; }
+.pvid-ic { width: 64px; height: 64px; color: #C9F24D; }
+.ptag { font-size: 24px; line-height: 1.2; background: #E6E1D3; border-radius: 10px; padding: 6px 12px; color: #10292A; }
+.pmoney { font-family: var(--head); font-size: 44px; font-weight: 800; letter-spacing: -1px; line-height: 1.05; color: #10292A; }
+.plbl { font-size: 24px; font-weight: 700; color: #C9F24D; }
+.plsub { font-size: 24px; line-height: 1.3; color: #B4C8C2; }
+
+/* 07 test: two cards */
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+.card { background: #FBFAF5; border: 2px solid #D8D3C4; border-radius: 28px; padding: 40px 44px; display: flex; flex-direction: column; gap: 20px; }
+.card-k { font-size: 24px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #4A5F5C; }
+.card-q { font-size: 32px; line-height: 1.35; color: #10292A; font-style: italic; }
+.row { display: flex; flex-direction: column; gap: 4px; border-top: 2px solid #D8D3C4; padding-top: 16px; }
+.row-k { font-size: 24px; font-weight: 700; color: #4A5F5C; }
+.row-v { font-size: 32px; line-height: 1.3; color: #10292A; }
+
+/* 08 resultaat: plans + why */
+.plans { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+.plan { border-radius: 28px; padding: 40px 44px; display: flex; flex-direction: column; gap: 14px; }
+.plan.free { background: #FBFAF5; border: 2px solid #D8D3C4; }
+.plan.prem { background: #10292A; border: 2px solid #10292A; }
+.plan-price { font-size: 24px; font-weight: 700; letter-spacing: 1px; color: #4A5F5C; }
+.plan.prem .plan-price { color: #C9F24D; }
+.plan.prem .h3 { color: #F4F1E8; }
+.feat { font-size: 32px; line-height: 1.5; color: #10292A; padding-left: 40px; margin: 0; }
+.feat-d { font-size: 32px; line-height: 1.5; color: #F4F1E8; padding-left: 40px; margin: 0; }
+.why { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+.w { border-top: 4px solid #10292A; padding-top: 18px; display: flex; flex-direction: column; gap: 6px; }
+.w-k { font-size: 24px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #4A5F5C; }
+.w-v { font-size: 32px; line-height: 1.3; color: #10292A; }
+
+/* 09 team */
+.team { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+.mem { background: #1C3B3C; border-radius: 28px; padding: 32px; display: flex; flex-direction: column; gap: 12px; }
+.ini { width: 88px; height: 88px; border-radius: 44px; background: #C9F24D; display: flex; align-items: center; justify-content: center; }
+.ini-t { font-family: var(--head); font-size: 32px; font-weight: 800; color: #10292A; }
+.mem-n { font-size: 32px; font-weight: 700; line-height: 1.2; color: #F4F1E8; margin-top: 8px; }
+.mem-r { font-size: 24px; font-weight: 700; letter-spacing: 1px; color: #C9F24D; }
+.mem-d { font-size: 24px; line-height: 1.4; color: #B4C8C2; }
+.close { display: flex; justify-content: space-between; align-items: center; border-top: 2px solid #2E5050; padding-top: 32px; }
+.close-t { font-family: var(--head); font-size: 44px; font-weight: 700; letter-spacing: -0.5px; color: #F4F1E8; }
+
+
+section{position:relative}
+section.slide{display:none}
+section.slide.on{display:flex}
+aside{display:none}
+x-shape{display:block}
+
+
+html,body{margin:0;height:100%;overflow:hidden;background:#0B1D1E;font-family:'DM Sans',Arial,sans-serif}
+.viewport{position:fixed;left:0;right:0;top:0;bottom:56px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+body.notes-on .viewport{bottom:calc(56px + 32vh)}
+.stage{position:relative;width:1920px;height:1080px;flex:none;transform-origin:50% 50%;box-shadow:0 24px 60px -24px #000}
+.notes{position:fixed;left:0;right:0;bottom:56px;height:32vh;box-sizing:border-box;overflow:auto;display:none;background:#FBFAF5;color:#10292A;padding:18px max(5vw,20px);font-size:18px;line-height:1.5;white-space:pre-line;border-top:3px solid #C9F24D}
+body.notes-on .notes{display:block}
+.bar{position:fixed;left:0;right:0;bottom:0;height:56px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:12px;padding:0 12px;background:#10292A;color:#F4F1E8;font-size:15px}
+.bar button{font:inherit;color:inherit;background:#1C3B3C;border:0;border-radius:10px;min-height:40px;min-width:44px;padding:0 14px;cursor:pointer;font-size:18px}
+.bar button:hover{background:#2E5050}
+.bar button[aria-pressed=true]{background:#C9F24D;color:#10292A}
+.bar button:focus-visible{outline:3px solid #C9F24D;outline-offset:2px}
+.count{min-width:72px;text-align:center;font-variant-numeric:tabular-nums}
+
+</style>
+</head>
+<body>
+<div class="viewport"><div class="stage" id="stage">
+<section id="cover" class="slide dark cover" data-transition="fade">
+<p class="eyebrow rise" style="--i:0">Groep 6 · Business Innovation Project · Arteveldehogeschool</p>
+<div class="spacer"></div>
+<h1 class="display rise" style="--i:1">Je bent 18 en hebt €1.000 gespaard.</h1>
+<p class="display mark rise" style="--i:3; margin-top:16px">Wat doe je ermee?</p>
+<div class="spacer"></div>
+<div class="cover-foot rise" style="--i:5">
+<div class="cover-brand">
+<div class="logo l72"><p class="lf">fin</p><p class="lz">Z</p></div>
+<p class="body">Financiën die je wél begrijpt.</p>
+</div>
+<p class="names">Ziko Denoyette · Lars Lippens<br>Edmond Van den Branden · Mauro Agreda De Ro</p>
+</div>
+<aside>[Spreker: Ziko · ±20 sec]
+
+Stel je voor: je bent 18 en je hebt €1.000 gespaard. Wat doe je ermee?
+
+(Laat de vraag even hangen, kijk het publiek aan.)
+
+Laat je het op je spaarrekening staan? Koop je het aandeel dat je gisteren op TikTok zag? Of weet je eigenlijk niet goed waar je moet beginnen?
+
+Voor heel wat jongeren is dat laatste het eerlijke antwoord. Wij zijn groep 6, en wij stellen jullie FinZ voor: financiën die je wél begrijpt.</aside>
+</section>
+<section class="slide" id="opdracht" data-transition="fade">
+<p class="eyebrow rise" style="--i:0">01 · Initiële opdracht</p>
+<h2 class="title rise" style="--i:1">De opdracht: help Gen Z vermogen opbouwen</h2>
+<div class="spacer"></div>
+<p class="small rise" style="--i:2">Startvraag van BIP 2026–2027</p>
+<p class="brief rise" style="--i:3; margin-top:12px">“Hoe kunnen we Gen Z helpen in hun behoefte aan vermogensopbouw?”</p>
+<div class="spacer"></div>
+<div class="tl rise" style="--i:4">
+<div class="tl-item"><p class="tl-year">1945–1980</p><p class="tl-text">Het spaarboekje</p></div>
+<div class="tl-item"><p class="tl-year">1980–2000</p><p class="tl-text">Aandelen en pensioensparen</p></div>
+<div class="tl-item"><p class="tl-year">2000–2020</p><p class="tl-text">Bijna geen rente op spaargeld</p></div>
+<div class="tl-item now"><p class="tl-year">VANDAAG</p><p class="tl-now">Beleggen is het nieuwe sparen</p></div>
+</div>
+<div class="foot">
+<div class="logo l24"><p class="lf">fin</p><p class="lz">Z</p></div>
+<div class="phases"><p class="ph on">Discover</p><p class="ph">Define</p><p class="ph">Develop</p><p class="ph">Deliver</p></div>
+</div>
+<aside>[Spreker: Ziko · ±35 sec]
+
+Ons traject begon bij de startvraag van dit vak: hoe kunnen we Gen Z helpen in hun behoefte aan vermogensopbouw?
+
+Die vraag komt niet uit het niets. Onze grootouders spaarden op een spaarboekje. In de jaren tachtig en negentig kwamen aandelen en pensioensparen erbij. Na de bankencrisis van 2008 kreeg je jarenlang bijna geen rente meer op je spaargeld.
+
+En vandaag is beleggen het nieuwe sparen: er gaat meer geld naar beleggingen dan naar spaarrekeningen. Jongere generaties beleggen vaak digitaal, via goedkope apps.
+
+Voor jongeren is dat een kans. Maar het is ook een nieuw soort keuze, en die moet je eerst leren maken.
+
+(Bron tijdlijn: opdrachtslides BIP, historisch overzicht sparen.)</aside>
+</section>
+<section id="vraag" class="slide lime" data-transition="fade">
+<p class="eyebrow rise" style="--i:0">02 · Onderzoeksvraag en doelgroep</p>
+<div class="spacer"></div>
+<h2 class="display rise" style="--i:1; max-width:1600px">Welke drempels en motivaties bepalen of Gen Z spaart, belegt of afhaakt?</h2>
+<div class="spacer"></div>
+<div class="facts rise" style="--i:3">
+<div class="fact"><p class="fact-k">Doelgroep</p><p class="fact-v">Vlaamse jongeren van 16 tot 25 jaar</p></div>
+<div class="fact"><p class="fact-k">Vertrekpunt</p><p class="fact-v">Hun geld blijft vaak op een spaarrekening staan</p></div>
+<div class="fact"><p class="fact-k">Aanpak</p><p class="fact-v">Desk research en gesprekken met jongeren</p></div>
+</div>
+<div class="foot">
+<div class="logo l24"><p class="lf">fin</p><p class="lz" style="background:#10292A; color:#C9F24D">Z</p></div>
+<div class="phases"><p class="ph on">Discover</p><p class="ph">Define</p><p class="ph">Develop</p><p class="ph">Deliver</p></div>
+</div>
+<aside>[Spreker: Ziko · ±35 sec]
+
+Daarom stelden we onszelf één onderzoeksvraag: welke drempels en motivaties bepalen of Gen Z spaart, belegt of afhaakt?
+
+Onze doelgroep zijn Vlaamse jongeren van 16 tot 25 jaar: scholieren, studenten en starters. Veel van hen willen hun geld laten groeien, maar laten het in de praktijk gewoon op hun spaarrekening staan, omdat beleggen ingewikkeld lijkt.
+
+We zochten het antwoord op twee manieren. Eerst met desk research: bestaande cijfers, onderzoek en concurrenten. Daarna met gesprekken met jongeren zelf.
+
+Lars vertelt wat we gevonden hebben.</aside>
+</section>
+<section class="slide" id="desk" data-transition="fade">
+<p class="eyebrow rise" style="--i:0">03 · Desk research</p>
+<h2 class="title rise" style="--i:1">Jongeren leren over geld via social media</h2>
+<div class="spacer"></div>
+<div class="nums">
+<div class="num rise" style="--i:2"><p class="num-big">37%</p><p class="num-lbl">Beleggen wordt normaal</p><p class="num-txt">van de Belgen tussen 16 en 80 belegt. In 2022 was dat 34%.</p></div>
+<div class="num rise" style="--i:3"><p class="num-big">1 op 3</p><p class="num-lbl">Social media is de leraar</p><p class="num-txt">jongeren haalt financiële informatie bij influencers.</p></div>
+<div class="num rise" style="--i:4"><p class="num-big">3 op 10</p><p class="num-lbl">Dat advies is riskant</p><p class="num-txt">Bijna drie op tien jongeren verloor al geld door advies van influencers.</p></div>
+</div>
+<div class="spacer"></div>
+<p class="insight rise" style="--i:6">De grootste drempel is kennis en vertrouwen.</p>
+<p class="src" style="margin-top:20px">Bronnen: FSMA, Retail Investor Survey (2025) · Test Aankoop, “Let op voor finfluencers” · Wijzer in geldzaken (2024, Nederland)</p>
+<div class="foot">
+<div class="logo l24"><p class="lf">fin</p><p class="lz">Z</p></div>
+<div class="phases"><p class="ph on">Discover</p><p class="ph">Define</p><p class="ph">Develop</p><p class="ph">Deliver</p></div>
+</div>
+<aside>[Spreker: Lars · ±45 sec]
+
+Eerst keken we naar bestaande cijfers en onderzoek. Drie dingen sprongen eruit.
+
+Eén: beleggen wordt normaal. Volgens de FSMA belegt 37 procent van de Belgen tussen 16 en 80 jaar. Twee jaar eerder was dat nog 34 procent.
+
+Twee: jongeren leren over geld vooral via social media. Volgens Test Aankoop haalt één op drie jongeren zijn financiële informatie bij influencers.
+
+Drie: dat is niet zonder risico. In een Nederlands onderzoek van Wijzer in geldzaken zegt bijna drie op tien jongeren dat ze al eens geld verloren door advies van influencers.
+
+Onze conclusie: jongeren zijn wel geïnteresseerd, maar de grootste drempel is kennis en vertrouwen. Ze weten niet goed waar ze moeten beginnen, en niet welke informatie ze kunnen geloven.
+
+(Achtergrond voor vragen: we keken ook naar concurrenten zoals grootbanken, neobanken als Bunq en Revolut, en ETF-spaarplannen. Die draaien vooral om de transactie zelf, niet om leren.)</aside>
+</section>
+<section id="veld" class="slide dark" data-transition="fade">
+<p class="eyebrow rise" style="--i:0">04 · Field research</p>
+<h2 class="title rise" style="--i:1">Wat jongeren ons vertelden</h2>
+<div class="spacer"></div>
+<div class="split">
+<div class="split-l rise" style="--i:2">
+<p class="lime-big">[__]</p>
+<p class="body">gesprekken met Vlaamse jongeren van 16 tot 25 jaar</p>
+<p class="small" style="margin-top:16px">Semigestructureerd: vaste kernvragen, 80% luisteren en 20% vragen</p>
+</div>
+<div class="split-r">
+<div class="q rise" style="--i:3"><p class="q-text">“[Letterlijk citaat uit gesprek 1]”</p><p class="q-who">[Voornaam], [leeftijd]</p></div>
+<div class="q rise" style="--i:4"><p class="q-text">“[Letterlijk citaat uit gesprek 2]”</p><p class="q-who">[Voornaam], [leeftijd]</p></div>
+<div class="q rise" style="--i:5"><p class="q-text">“[Letterlijk citaat uit gesprek 3]”</p><p class="q-who">[Voornaam], [leeftijd]</p></div>
+</div>
+</div>
+<div class="spacer"></div>
+<p class="insight rise" style="--i:6">Kerninzicht: [wat de gesprekken bevestigden of verrasten]</p>
+<div class="foot">
+<div class="logo l24"><p class="lf">fin</p><p class="lz">Z</p></div>
+<div class="phases"><p class="ph on">Discover</p><p class="ph">Define</p><p class="ph">Develop</p><p class="ph">Deliver</p></div>
+</div>
+<aside>[Spreker: Lars · ±45 sec]
+
+INVULLEN VOOR DE PITCH: het aantal gesprekken, drie letterlijke citaten (voornaam en leeftijd), en één kerninzicht. Gebruik alleen wat jongeren echt gezegd hebben.
+
+Daarna wilden we horen wat jongeren er zelf over zeggen. We spraken met [aantal] jongeren tussen 16 en 25 jaar. Dat waren semigestructureerde gesprekken: we hadden vaste kernvragen, maar we luisterden vooral en vroegen door.
+
+We vroegen onder meer: hoe ga je vandaag met je geld om? Wat houdt je tegen om te beleggen? Waar haal je je informatie? En wat zou ervoor zorgen dat je een financiële app vertrouwt?
+
+(Lees hier de twee of drie sterkste citaten voor.)
+
+Wat we daaruit leerden: [kerninzicht]. Dat bevestigde wat we in de cijfers zagen: [kennis / vertrouwen / eerst veilig willen oefenen].</aside>
+</section>
+<section class="slide" id="ideeen" data-transition="fade">
+<p class="eyebrow rise" style="--i:0">05 · Idea generation</p>
+<h2 class="title rise" style="--i:1">Van acht ideeën naar één concept</h2>
+<p class="body rise" style="--i:2; margin-top:28px; max-width:1500px"><b class="strong">How might we:</b> hoe helpen we Gen Z aantrekkelijk én betrouwbaar om sparen en beleggen beter te begrijpen?</p>
+<div class="spacer"></div>
+<div class="tiles rise" style="--i:3">
+<div class="tile"><p class="tile-n">1</p><p class="tile-t">Trading game met echt geld</p></div>
+<div class="tile"><p class="tile-n">2</p><p class="tile-t">Campagne op social media</p></div>
+<div class="tile pick"><p class="tile-n">3 · Gekozen</p><p class="tile-t">TikTok voor beleggingstips</p></div>
+<div class="tile"><p class="tile-n">4</p><p class="tile-t">Podcast met tips van de week</p></div>
+<div class="tile pick"><p class="tile-n">5 · Gekozen</p><p class="tile-t">Platform dat kennis bundelt</p></div>
+<div class="tile"><p class="tile-n">6</p><p class="tile-t">Community voor beleggers</p></div>
+<div class="tile"><p class="tile-n">7</p><p class="tile-t">Finfluencers die kennis delen</p></div>
+<div class="tile"><p class="tile-n">8</p><p class="tile-t">Leeg: tijd op</p></div>
+</div>
+<div class="spacer"></div>
+<div class="crit rise" style="--i:5">
+<p class="small strong">Gekozen op</p>
+<p class="chip">Wenselijk</p>
+<p class="chip">Begrijpelijk</p>
+<p class="chip">Testbaar</p>
+<x-shape kind="arrow-right" style="width:56px; height:28px; background:#10292A; margin:0 8px"></x-shape>
+<p class="arrow-t">Persoonlijke feed + virtueel oefenen</p>
+</div>
+<div class="foot">
+<div class="logo l24"><p class="lf">fin</p><p class="lz">Z</p></div>
+<div class="phases"><p class="ph">Discover</p><p class="ph on">Define</p><p class="ph">Develop</p><p class="ph">Deliver</p></div>
+</div>
+<aside>[Spreker: Edmond · ±40 sec]
+
+Met die inzichten formuleerden we onze How Might We-vraag: hoe kunnen we Gen Z aantrekkelijk én betrouwbaar helpen om sparen en beleggen beter te begrijpen?
+
+Daarna deden we Crazy 8’s: acht ideeën in acht minuten. Van een trading game met echt geld tot een podcast met tips van de week. Het achtste vak bleef leeg: de tijd was op.
+
+We selecteerden op drie criteria. Is het wenselijk: lost het een echte nood op? Is het begrijpelijk: snapt een starter het meteen? En is het testbaar: kunnen we het snel als prototype uitproberen?
+
+Twee ideeën bleven over: een TikTok-achtige feed met korte uitleg over beleggen, en een platform dat betrouwbare kennis bundelt. Die feed was mijn idee; ik werkte het verder uit in een mindmap in Lucidchart.
+
+Samen werd dat ons concept: een persoonlijke feed met korte uitleg, plus virtueel oefenen. Brokercommissies, community en podcasts lieten we bewust uit de eerste versie.</aside>
+</section>
+<section id="prototype" class="slide dark" data-transition="fade">
+<p class="eyebrow rise" style="--i:0">06 · Prototype</p>
+<h2 class="title rise" style="--i:1">Het prototype: van eerste klik tot zelf oefenen</h2>
+<p class="small rise" style="--i:2; margin-top:14px">Klikbaar prototype: <a href="prototype/" target="_blank" rel="noopener" style="color:#C9F24D">klik hier</a></p>
+<div class="spacer"></div>
+<div class="phones">
+<div class="pcol rise" style="--i:2">
+<div class="phone">
+<div class="notch"></div>
+<div class="spacer"></div>
+<div class="logo l44" style="align-self:center"><p class="lf">fin</p><p class="lz">Z</p></div>
+<p class="ps" style="text-align:center">Eerst begrijpen. Dan pas beleggen.</p>
+<div class="spacer"></div>
+<p class="pbtn">Start</p>
+</div>
+<p class="plbl">01 Welkom</p>
+<p class="plsub">Kennismaken met FinZ</p>
+</div>
+<div class="pcol rise" style="--i:3">
+<div class="phone">
+<div class="notch"></div>
+<p class="pt">Wat wil je leren?</p>
+<p class="ps">Kies één of meer.</p>
+<p class="pchip on">Sparen</p>
+<p class="pchip on">Beleggen</p>
+<p class="pchip">Budgetteren</p>
+<div class="spacer"></div>
+<p class="pbtn">Verder</p>
+</div>
+<p class="plbl">02 Interesses</p>
+<p class="plsub">Kies wat je wil leren</p>
+</div>
+<div class="pcol rise" style="--i:4">
+<div class="phone">
+<div class="notch"></div>
+<p class="ps">Vraag 1 van 3</p>
+<div class="pbar"><div class="pbar-in"></div></div>
+<p class="pt">Je €100 is nog €80 waard. Wat doe je?</p>
+<p class="popt">Ik verkoop meteen</p>
+<p class="popt on">Ik wacht af</p>
+<p class="popt">Ik koop er nog bij</p>
+</div>
+<p class="plbl">03 Risicoquiz</p>
+<p class="plsub">Hoe sta jij tegenover risico?</p>
+</div>
+<div class="pcol rise" style="--i:5">
+<div class="phone">
+<div class="notch"></div>
+<p class="ptag">Beleggen · 60 sec</p>
+<p class="pt">Wat is een ETF?</p>
+<p class="ps">Een mandje met aandelen van honderden bedrijven tegelijk.</p>
+<p class="pchip">Waarom dit?</p>
+<div class="spacer"></div>
+<p class="pbtn">Check: snap je het?</p>
+</div>
+<p class="plbl">04 Persoonlijke feed</p>
+<p class="plsub">Uitleg, en waarom je die ziet</p>
+</div>
+<div class="pcol rise" style="--i:6">
+<div class="phone">
+<div class="notch"></div>
+<p class="ps">Oefenportefeuille</p>
+<p class="pmoney">€10.000</p>
+<p class="ps">Fictief startgeld</p>
+<svg aria-label="Lijngrafiek van de oefenportefeuille" width="244" height="100" viewBox="0 0 244 100"><line x1="0" y1="96" x2="244" y2="96" stroke="#D8D3C4" stroke-width="2"/><polyline points="0,78 30,70 60,74 90,54 120,60 150,42 180,48 210,26 244,32" fill="none" stroke="#10292A" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="244" cy="32" r="7" fill="#C9F24D" stroke="#10292A" stroke-width="3"/></svg>
+<div class="spacer"></div>
+<p class="pbtn">Spoel vooruit</p>
+</div>
+<p class="plbl">05 Oefenen</p>
+<p class="plsub">Met €10.000 fictief geld</p>
+</div>
+</div>
+<div class="foot">
+<div class="logo l24"><p class="lf">fin</p><p class="lz">Z</p></div>
+<div class="phases"><p class="ph">Discover</p><p class="ph">Define</p><p class="ph on">Develop</p><p class="ph">Deliver</p></div>
+</div>
+<aside>[Spreker: Mauro · ±45 sec]
+
+(Tip: open het klikbare prototype via de link op deze slide in een tweede tabblad en toon het live.)
+
+Zo ziet FinZ eruit. We begonnen met schetsen op papier en bouwden daarna een klikbaar prototype van vijf schermen.
+
+Eén: je opent de app en maakt kennis met FinZ.
+
+Twee: je kiest wat je wil leren, bijvoorbeeld sparen, beleggen of budgetteren, en hoeveel je er al van weet.
+
+Drie: een korte quiz van drie vragen toont hoe jij tegenover risico staat. Bijvoorbeeld: je honderd euro is nog tachtig euro waard. Wat doe je?
+
+Vier: je komt in je persoonlijke feed, met uitleg van zestig seconden en telkens een korte check. Met de knop ‘Waarom dit?’ zie je waarom je die uitleg krijgt: omdat je beleggen koos en bij de basis wil starten.
+
+Vijf: je oefent met tienduizend euro fictief geld. Je verdeelt het over een spaarrekening, een wereldwijde ETF en één aandeel, en spoelt een jaar vooruit. Zo zie je zelf dat één aandeel veel sterker schommelt dan een mandje, zonder echt geld te riskeren.</aside>
+</section>
+<section class="slide" id="test" data-transition="fade">
+<p class="eyebrow rise" style="--i:0">07 · Testing</p>
+<h2 class="title rise" style="--i:1">Zo testen we FinZ</h2>
+<div class="spacer"></div>
+<div class="two">
+<div class="card rise" style="--i:2">
+<p class="card-k">Test 1 · Gebruikstest</p>
+<h3 class="h3">[__] jongeren testten de app</h3>
+<p class="card-q">“Stel je profiel in, kies een interesse en ontdek waarom dit bericht in je feed verschijnt.”</p>
+<div class="row"><p class="row-k">Wat we zagen</p><p class="row-v todo">[Waar testers twijfelden of vastliepen]</p></div>
+<div class="row"><p class="row-k">Wat we aanpasten</p><p class="row-v todo">[Wat jullie daarna veranderden]</p></div>
+</div>
+<div class="card rise" style="--i:3">
+<p class="card-k">Test 2 · Prijstest</p>
+<h3 class="h3">Betalen jongeren voor verdieping?</h3>
+<p class="row-v">Een landingspagina toont hetzelfde Premium-aanbod aan €4,99 of €7,99 per maand.</p>
+<div class="row"><p class="row-k">Positief signaal</p><p class="row-v">Minstens 10% reserveert vrijblijvend, bij minstens 120 bezoekers</p></div>
+<div class="row"><p class="row-k">Status</p><p class="row-v todo">[Gepland, of het resultaat]</p></div>
+</div>
+</div>
+<div class="foot">
+<div class="logo l24"><p class="lf">fin</p><p class="lz">Z</p></div>
+<div class="phases"><p class="ph">Discover</p><p class="ph">Define</p><p class="ph on">Develop</p><p class="ph">Deliver</p></div>
+</div>
+<aside>[Spreker: Lars · ±45 sec]
+
+INVULLEN VOOR DE PITCH: hoeveel jongeren testten, wat jullie zagen, en wat jullie aanpasten. Test met 5 jongeren via het klikbare prototype (10 minuten per persoon). Het Testleider-paneel naast de app geeft het script, noteert de tijden en berekent de cijfers voor deze slide. Bewaar elke test en gebruik daarna “Kopieer samenvatting”.
+
+Een prototype maak je om te leren, dus testen we FinZ op twee manieren.
+
+Eerst een gebruikstest. [Aantal] jongeren kregen één opdracht: stel je profiel in, kies een interesse en ontdek waarom dit bericht in je feed verschijnt. We keken naar wat ze deden, niet alleen naar wat ze zeiden: waar twijfelden ze, waar zochten ze, wat begrepen ze niet?
+
+[Wat jullie zagen, bijvoorbeeld: “drie van de vijf testers begrepen de risicovraag niet meteen”.] Daarom [wat jullie aanpasten].
+
+Daarnaast willen we weten of jongeren willen betalen voor verdieping. Daarvoor ontwierpen we een prijstest: een eenvoudige landingspagina met hetzelfde Premium-aanbod, aan €4,99 of aan €7,99 per maand. Als minstens 10 procent van minstens 120 bezoekers een vrijblijvende reservering doet, zien we dat als een positief signaal. Een reservering is nog geen betaling, dus daarna volgt een echte betaaltest.</aside>
+</section>
+<section class="slide" id="resultaat" data-transition="fade">
+<p class="eyebrow rise" style="--i:0">08 · Resultaat</p>
+<h2 class="title rise" style="--i:1">Gratis leren, betalen voor verdieping</h2>
+<div class="spacer"></div>
+<div class="plans">
+<div class="plan free rise" style="--i:2">
+<p class="plan-price">GRATIS · VOOR IEDEREEN</p>
+<h3 class="h3">FinZ Basis</h3>
+<ul class="feat">
+<li>Korte uitleg in 60 seconden</li>
+<li>Dagelijkse mini-opdracht</li>
+<li>Oefenen met €10.000 fictief geld</li>
+</ul>
+</div>
+<div class="plan prem rise" style="--i:3">
+<p class="plan-price">TESTPRIJS · €4,99 OF €7,99 PER MAAND</p>
+<h3 class="h3">FinZ Premium</h3>
+<ul class="feat-d">
+<li>Persoonlijk leerpad</li>
+<li>Verdiepende simulaties</li>
+<li>Geen advertenties</li>
+</ul>
+</div>
+</div>
+<div class="spacer"></div>
+<div class="why rise" style="--i:5">
+<div class="w"><p class="w-k">Inspiratie</p><p class="w-v">Duolingo haalt 81% van zijn omzet uit abonnementen (2024).</p></div>
+<div class="w"><p class="w-k">Verschil met eToro</p><p class="w-v">eToro laat je beleggen. FinZ leert je eerst begrijpen.</p></div>
+<div class="w"><p class="w-k">Onze belofte</p><p class="w-v">Geen snelle winst en geen beleggingsadvies.</p></div>
+</div>
+<div class="foot">
+<div class="logo l24"><p class="lf">fin</p><p class="lz">Z</p></div>
+<div class="phases"><p class="ph">Discover</p><p class="ph">Define</p><p class="ph">Develop</p><p class="ph on">Deliver</p></div>
+</div>
+<aside>[Spreker: Edmond · ±45 sec]
+
+Dat brengt ons bij ons eindresultaat. FinZ is een leerapp met een gratis basis: korte uitleg van zestig seconden, een dagelijkse mini-opdracht en oefenen met tienduizend euro fictief geld. Zo blijft de drempel laag.
+
+Wie verder wil, kan FinZ Premium nemen: een persoonlijk leerpad, verdiepende simulaties en geen advertenties. Welke prijs werkt, testen we met de prijstest: €4,99 of €7,99 per maand.
+
+Waarom dit model? Duolingo toont dat een gratis app met betaalde verdieping kan werken: in 2024 haalde Duolingo 81 procent van zijn omzet uit abonnementen. En waar eToro je laat beleggen, leert FinZ je eerst begrijpen.
+
+In ons eerste idee wilden we verdienen aan brokercommissies. Dat hebben we bewust geschrapt: dan verdien je aan klikken, niet aan begrip. FinZ belooft dus geen snelle winst en geeft geen beleggingsadvies.
+
+(Achtergrond voor vragen: Duolingo-cijfers uit het jaarverslag 2024, 748 miljoen dollar omzet waarvan 607,5 miljoen uit abonnementen. De €4,99 en €7,99 zijn testprijzen, geen vastgelegde prijzen.)</aside>
+</section>
+<section id="team" class="slide dark" data-transition="fade">
+<p class="eyebrow rise" style="--i:0">09 · Team</p>
+<h2 class="title rise" style="--i:1">Groep 6: wie deed wat</h2>
+<div class="spacer"></div>
+<div class="team">
+<div class="mem rise" style="--i:2"><div class="ini"><p class="ini-t">ZD</p></div><p class="mem-n">Ziko Denoyette</p><p class="mem-r">PROJECTLEIDER</p><p class="mem-d">Planning en coördinatie, onderzoek en verslag, woordvoerder bij de coaching</p></div>
+<div class="mem rise" style="--i:3"><div class="ini"><p class="ini-t">LL</p></div><p class="mem-n">Lars Lippens</p><p class="mem-r">ONDERZOEK</p><p class="mem-d">Onderzoeksplan, desk research, gesprekken met jongeren, pitch met notities</p></div>
+<div class="mem rise" style="--i:4"><div class="ini"><p class="ini-t">EV</p></div><p class="mem-n">Edmond Van den Branden</p><p class="mem-r">CONCEPT EN BUSINESSMODEL</p><p class="mem-d">Idee van de feed en mindmap, PID, businessmodel met eToro en Duolingo</p></div>
+<div class="mem rise" style="--i:5"><div class="ini"><p class="ini-t">MA</p></div><p class="mem-n">Mauro Agreda De Ro</p><p class="mem-r">KWALITEIT</p><p class="mem-d">Documenten en presentaties nalezen en verbeteren</p></div>
+</div>
+<div class="spacer"></div>
+<div class="close rise" style="--i:7">
+<div class="logo l44"><p class="lf">fin</p><p class="lz">Z</p></div>
+<p class="close-t">Eerst begrijpen. Dan pas beleggen.</p>
+</div>
+<aside>[Spreker: Mauro · ±30 sec]
+
+(Laat het team de rolverdeling hieronder nakijken: ze komt uit het logboek van groep 6.)
+
+Tot slot: wie zijn wij?
+
+Ziko was onze projectleider. Hij hield de planning bij, deed mee onderzoek en nam het woord bij de coaching.
+
+Lars stelde het onderzoeksplan op, deed de desk research en de gesprekken met jongeren.
+
+Edmond bedacht het idee van de feed, werkte het PID uit en het businessmodel met eToro en Duolingo als inspiratie.
+
+En ik heb onze documenten en presentaties nagelezen en verbeterd.
+
+Samen kwamen we tot FinZ. Onze boodschap is eenvoudig: eerst begrijpen, dan pas beleggen.
+
+Onze vraag aan jullie: wat zouden jullie als eerste testen? We horen graag jullie feedback. Bedankt!</aside>
+</section>
+</div></div>
+<div class="notes" id="notes" aria-live="polite"></div>
+<nav class="bar" aria-label="Navigatie">
+<button id="prev" aria-label="Vorige slide">&#8249;</button>
+<span class="count" id="count"></span>
+<button id="next" aria-label="Volgende slide">&#8250;</button>
+<button id="nt" aria-pressed="false">Notities (N)</button>
+</nav>
+<script>
+(function(){
+var slides=[].slice.call(document.querySelectorAll('section.slide'));
+var stage=document.getElementById('stage');
+var vp=document.querySelector('.viewport');
+var notes=document.getElementById('notes');
+var count=document.getElementById('count');
+var nt=document.getElementById('nt');
+var cur=0;
+function idx(){var h=decodeURIComponent(location.hash.slice(1));return slides.findIndex(function(s){return s.id===h});}
+function show(n){
+ cur=Math.max(0,Math.min(slides.length-1,n));
+ slides.forEach(function(s,k){s.classList.toggle('on',k===cur)});
+ count.textContent=(cur+1)+' / '+slides.length;
+ var a=slides[cur].querySelector('aside');
+ notes.textContent=(a&&a.textContent.trim())||'Geen sprekersnotities bij deze slide.';
+ history.replaceState(null,'','#'+slides[cur].id);
+}
+function fit(){
+ var r=vp.getBoundingClientRect();
+ stage.style.transform='scale('+Math.min(r.width/1920,r.height/1080)+')';
+}
+function toggleNotes(){
+ var on=document.body.classList.toggle('notes-on');
+ nt.setAttribute('aria-pressed',on?'true':'false');
+ fit();
+}
+function step(d){return function(){this.blur();show(cur+d)}}
+document.getElementById('prev').onclick=step(-1);
+document.getElementById('next').onclick=step(1);
+nt.onclick=function(){this.blur();toggleNotes()};
+document.addEventListener('keydown',function(e){
+ if(e.target&&e.target.closest&&e.target.closest('input,textarea'))return;
+ var k=e.key;
+ if(k==='ArrowRight'||k==='PageDown'||k===' '){e.preventDefault();show(cur+1)}
+ else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();show(cur-1)}
+ else if(k==='Home'){show(0)}
+ else if(k==='End'){show(slides.length-1)}
+ else if(k==='n'||k==='N'){toggleNotes()}
+});
+window.addEventListener('hashchange',function(){var k=idx();if(k>=0&&k!==cur)show(k)});
+window.addEventListener('resize',fit);
+if(window.ResizeObserver)new ResizeObserver(fit).observe(vp);
+var start=idx();show(start<0?0:start);fit();
+})();
+</script>
+</body>
+</html>
