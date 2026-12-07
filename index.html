@@ -131,6 +131,8 @@ section.cover { padding: 128px; }
 .tile-n { font-size: 24px; font-weight: 700; color: #4A5F5C; }
 .tile.pick .tile-n { color: #10292A; }
 .tile-t { font-size: 32px; font-weight: 600; line-height: 1.2; color: #10292A; }
+.tile.empty { background: transparent; border: 2px dashed #A8A291; }
+.tile.empty .tile-t { font-weight: 500; font-style: italic; color: #4A5F5C; }
 .crit { display: flex; align-items: center; gap: 16px; }
 .chip { font-size: 24px; font-weight: 700; border: 2px solid #10292A; border-radius: 40px; padding: 8px 22px; color: #10292A; }
 .arrow-t { font-size: 32px; font-weight: 700; color: #10292A; }
@@ -194,10 +196,11 @@ section.cover { padding: 128px; }
 
 section{position:relative}
 p,h1,h2,h3,ul,ol,li{margin:0}
-section.slide{display:none}
+section.slide{display:none;width:1920px;height:1080px;overflow:hidden}
 section.slide.on{display:flex}
 aside{display:none}
 x-shape{display:block}
+x-shape[kind="arrow-right"]{clip-path:polygon(0 30%,62% 30%,62% 0,100% 50%,62% 100%,62% 70%,0 70%)}
 
 
 html,body{margin:0;height:100%;overflow:hidden;background:#0B1D1E;font-family:'DM Sans',Arial,sans-serif}
@@ -300,11 +303,11 @@ Lars vertelt wat we gevonden hebben.</aside>
 <div class="nums">
 <div class="num rise" style="--i:2"><p class="num-big">37%</p><p class="num-lbl">Beleggen wordt normaal</p><p class="num-txt">van de Belgen tussen 16 en 80 belegt. In 2022 was dat 34%.</p></div>
 <div class="num rise" style="--i:3"><p class="num-big">1 op 3</p><p class="num-lbl">Social media is de leraar</p><p class="num-txt">jongeren haalt financiële informatie bij influencers.</p></div>
-<div class="num rise" style="--i:4"><p class="num-big">3 op 10</p><p class="num-lbl">Dat advies is riskant</p><p class="num-txt">Bijna drie op tien jongeren verloor al geld door advies van influencers.</p></div>
+<div class="num rise" style="--i:4"><p class="num-big">3 op 10</p><p class="num-lbl">Dat advies is riskant</p><p class="num-txt">jongeren die finfluencers volgen, verloor al geld door hun advies.</p></div>
 </div>
 <div class="spacer"></div>
 <p class="insight rise" style="--i:6">De grootste drempel is kennis en vertrouwen.</p>
-<p class="src" style="margin-top:20px">Bronnen: FSMA, Retail Investor Survey (2025) · Test Aankoop, “Let op voor finfluencers” · Wijzer in geldzaken (2024, Nederland)</p>
+<p class="src" style="margin-top:20px">Bronnen: FSMA, Retail Investor Survey 2024 · Test Aankoop, “Let op voor finfluencers” (2026) · Wijzer in geldzaken (2024, Nederland, 16–19 jaar)</p>
 <div class="foot">
 <div class="logo l24"><p class="lf">fin</p><p class="lz">Z</p></div>
 <div class="phases"><p class="ph on">Discover</p><p class="ph">Define</p><p class="ph">Develop</p><p class="ph">Deliver</p></div>
@@ -317,11 +320,17 @@ Eén: beleggen wordt normaal. Volgens de FSMA belegt 37 procent van de Belgen tu
 
 Twee: jongeren leren over geld vooral via social media. Volgens Test Aankoop haalt één op drie jongeren zijn financiële informatie bij influencers.
 
-Drie: dat is niet zonder risico. In een Nederlands onderzoek van Wijzer in geldzaken zegt bijna drie op tien jongeren dat ze al eens geld verloren door advies van influencers.
+Drie: dat is niet zonder risico. In een Nederlands onderzoek van Wijzer in geldzaken zegt bijna drie op tien jongeren die finfluencers volgen, dat ze al eens geld verloren door hun advies.
 
 Onze conclusie: jongeren zijn wel geïnteresseerd, maar de grootste drempel is kennis en vertrouwen. Ze weten niet goed waar ze moeten beginnen, en niet welke informatie ze kunnen geloven.
 
-(Achtergrond voor vragen: we keken ook naar concurrenten zoals grootbanken, neobanken als Bunq en Revolut, en ETF-spaarplannen. Die draaien vooral om de transactie zelf, niet om leren.)</aside>
+(Achtergrond voor vragen: we keken ook naar concurrenten zoals grootbanken, neobanken als Bunq en Revolut, en ETF-spaarplannen. Die draaien vooral om de transactie zelf, niet om leren. Vraagt iemand naar PISA: Vlaamse 15-jarigen haalden in 2022 de hoogste score op financiële geletterdheid van alle 20 deelnemende landen. Maar het aandeel zwakke leerlingen steeg sinds 2012. Onze lezing: op school leren ze de basis, maar zelf beslissen vraagt ook vertrouwen. Het Wijzer-cijfer gaat over 770 Nederlandse jongeren van 16 tot 19 die minstens soms naar finfluencers kijken, februari 2024. Test Aankoop noemt geen bron voor het cijfer één op drie.)
+
+Bronnen:
+FSMA, Retail Investor Survey 2024 (persbericht 30/05/2025): https://www.fsma.be/nl/news/fsma-publiceert-retail-investor-survey
+Test Aankoop, Let op voor finfluencers (01/01/2026): https://www.test-aankoop.be/geld/beleggen/nieuws/let-op-voor-finfluencers
+Wijzer in geldzaken, Hoe ben jij je geld de baas? (maart 2024): https://www.wijzeringeldzaken.nl/platform-wijzeringeldzaken/publicaties/onderzoek-hoe-blijf-jij-je-geld-de-baas-11-3-2024.pdf
+FSMA/Wikifin over PISA 2022 (27/06/2024): https://www.wikifin.be/nl/over-wikifin/persberichten/de-fsma-verheugt-zich-over-de-goede-pisa-resultaten-van-vlaamse</aside>
 </section>
 <section id="veld" class="slide dark" data-transition="fade">
 <p class="eyebrow rise" style="--i:0">04 · Field research</p>
@@ -340,8 +349,7 @@ Onze conclusie: jongeren zijn wel geïnteresseerd, maar de grootste drempel is k
 </div>
 </div>
 <div class="spacer"></div>
-<p class="insight rise" style="--i:6">Uit de cijfers: kennis en vertrouwen zijn de grootste drempels</p>
-<div class="foot">
+<p class="insight rise" style="--i:6">Onze hypothese: kennis en vertrouwen zijn de grootste drempels</p><div class="foot">
 <div class="logo l24"><p class="lf">fin</p><p class="lz">Z</p></div>
 <div class="phases"><p class="ph on">Discover</p><p class="ph">Define</p><p class="ph">Develop</p><p class="ph">Deliver</p></div>
 </div>
@@ -351,7 +359,11 @@ Naast de cijfers wilden we horen wat jongeren zelf zeggen. Daarom gebruiken we s
 
 We hebben vaste kernvragen, maar we luisteren vooral en vragen door. Drie voorbeelden uit ons vraagkader: vertel over de laatste keer dat je nadacht over sparen of investeren. Neem me mee in hoe jij vandaag je geld beheert. Wat maakt dit spannend, moeilijk of net aantrekkelijk?
 
-Uit de cijfers weten we al: kennis en vertrouwen zijn de grootste drempels. De gesprekken toetsen of dat ook klopt bij jongeren zelf.</aside>
+We vertrekken van een duidelijke hypothese uit de desk research: kennis en vertrouwen zijn de grootste drempels. Daar is steun voor. Volgens de FSMA schatten jonge beleggers hun eigen financiële kennis lager in dan ze echt is. Het probleem is dus niet alleen wat ze weten, maar ook hoeveel ze zichzelf vertrouwen. De gesprekken toetsen of dat ook klopt bij jongeren die nog niet beleggen.
+
+(Achtergrond voor vragen: de FSMA bevroeg in december 2024 samen met Ipsos 1.500 Belgische beleggers van 16 tot 80 jaar. Jongere beleggers informeren zich via meer kanalen, ook via sociale media, familie en vrienden.)
+
+Bron: FSMA, Retail Investor Survey 2024, persbericht 30/05/2025: https://www.fsma.be/nl/news/fsma-publiceert-retail-investor-survey</aside>
 </section>
 <section class="slide" id="ideeen" data-transition="fade">
 <p class="eyebrow rise" style="--i:0">05 · Idea generation</p>
@@ -366,7 +378,7 @@ Uit de cijfers weten we al: kennis en vertrouwen zijn de grootste drempels. De g
 <div class="tile pick"><p class="tile-n">5 · Gekozen</p><p class="tile-t">Platform dat kennis bundelt</p></div>
 <div class="tile"><p class="tile-n">6</p><p class="tile-t">Community voor beleggers</p></div>
 <div class="tile"><p class="tile-n">7</p><p class="tile-t">Finfluencers die kennis delen</p></div>
-<div class="tile"><p class="tile-n">8</p><p class="tile-t">Leeg: tijd op</p></div>
+<div class="tile empty"><p class="tile-n">8</p><p class="tile-t">Leeg vak: de tijd was op</p></div>
 </div>
 <div class="spacer"></div>
 <div class="crit rise" style="--i:5">
@@ -494,8 +506,8 @@ Vijf: je oefent met tienduizend euro fictief geld. Je verdeelt het over een spaa
 <p class="card-k">Test 1 · Gebruikstest</p>
 <h3 class="h3">Gepland: 5 tot 8 jongeren</h3>
 <p class="card-q">“Stel je profiel in, kies een interesse en ontdek waarom dit bericht in je feed verschijnt.”</p>
-<div class="row"><p class="row-k">Wat we willen leren</p><p class="row-v">Begrijpen ze de app? Vertrouwen ze de uitleg? Motiveert oefenen?</p></div>
-<div class="row"><p class="row-k">Daarna</p><p class="row-v">Minstens één verbeterronde</p></div>
+<div class="row"><p class="row-k">We meten</p><p class="row-v">Taak gelukt, tijd tot de uitleg en scores van 1 tot 5 voor begrip, vertrouwen en motivatie</p></div>
+<div class="row"><p class="row-k">Geslaagd als</p><p class="row-v">Minstens 8 op 10 vinden zonder hulp waarom een bericht in hun feed staat</p></div>
 </div>
 <div class="card rise" style="--i:3">
 <p class="card-k">Test 2 · Prijstest</p>
@@ -513,7 +525,9 @@ Vijf: je oefent met tienduizend euro fictief geld. Je verdeelt het over een spaa
 
 Een prototype maak je om te leren, dus testen we FinZ op twee manieren.
 
-Eerst een gebruikstest met 5 tot 8 jongeren. Ze krijgen één opdracht: stel je profiel in, kies een interesse en ontdek waarom dit bericht in je feed verschijnt. We kijken naar wat ze doen, niet alleen naar wat ze zeggen: waar twijfelen ze, waar zoeken ze, wat begrijpen ze niet? Daarna volgt minstens één verbeterronde.
+Eerst een gebruikstest met 5 tot 8 jongeren. Ze krijgen één opdracht: stel je profiel in, kies een interesse en ontdek waarom dit bericht in je feed verschijnt. We kijken naar wat ze doen, niet alleen naar wat ze zeggen: waar twijfelen ze, waar zoeken ze, wat begrijpen ze niet?
+
+We meten drie dingen: lukt de taak, hoe lang duurt het voor ze de uitleg vinden, en hoe scoren ze zelf op begrip, vertrouwen en motivatie, van 1 tot 5. De test is geslaagd als minstens acht op tien testers zonder hulp vinden waarom een bericht in hun feed staat. Het testscript en een testleiderpaneel zitten al in het prototype, dus elke sessie wordt meteen bewaard. Daarna volgt minstens één verbeterronde.
 
 Daarnaast willen we weten of jongeren willen betalen voor verdieping. Daarvoor ontwierpen we een prijstest: een eenvoudige landingspagina met hetzelfde Premium-aanbod, aan €4,99 of aan €7,99 per maand. Als minstens 10 procent van minstens 120 bezoekers een vrijblijvende reservering doet, zien we dat als een positief signaal. Een reservering is nog geen betaling. Bij een positief signaal volgt daarna een betaalde pilot.</aside>
 </section>
@@ -561,7 +575,9 @@ Waarom dit model? Duolingo toont dat een gratis app met betaalde verdieping kan 
 
 In ons eerste idee wilden we verdienen aan brokercommissies. Dat hebben we bewust geschrapt: dan verdien je aan klikken, niet aan begrip. FinZ belooft dus geen snelle winst en geeft geen beleggingsadvies.
 
-(Achtergrond voor vragen: Duolingo-cijfers uit het jaarverslag 2024, 748 miljoen dollar omzet waarvan 607,5 miljoen uit abonnementen. De €4,99 en €7,99 zijn testprijzen, geen vastgelegde prijzen.)</aside>
+(Achtergrond voor vragen: Duolingo-cijfers uit het jaarverslag 2024, 748 miljoen dollar omzet waarvan 607,5 miljoen uit abonnementen. De €4,99 en €7,99 zijn testprijzen, geen vastgelegde prijzen.)
+
+Bron: Duolingo, jaarverslag 2024 (SEC): https://www.sec.gov/Archives/edgar/data/1562088/000156208825000090/duolingodecember312024an.htm</aside>
 </section>
 <section id="team" class="slide dark" data-transition="fade">
 <p class="eyebrow rise" style="--i:0">09 · Team</p>
